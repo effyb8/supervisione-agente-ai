@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supervisione agente AI · Prototipo</title>
+  <meta name="claude:search" content="Prototipo cliccabile di una piattaforma per operatori di assistenza clienti che controllano le risposte preparate da un agente AI. Una panoramica con numeri e una tabella di richieste porta al dettaglio in tre colonne con email, bozza AI, fonti e livello di sicurezza. Costruito con i componenti di Carbon Design System, dati di esempio di un'azienda inventata.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+  <!-- Carbon Design System (@carbon/styles, licenza Apache 2.0) -->
+  <link rel="stylesheet" href="vendor/carbon.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="cds--g10">
+  <a class="cds--skip-to-content" href="#main">Vai al contenuto</a>
+
+  <header class="cds--header" aria-label="Energia Demo · Piattaforma agenti">
+    <a class="cds--header__name" href="#" data-nav="lista">
+      <span class="cds--header__name--prefix">Energia Demo</span>&nbsp;Piattaforma agenti
+    </a>
+    <div class="cds--header__global">
+      <button class="cds--header__action app-disabled-action" type="button" aria-label="Cerca (non incluso nel prototipo)" aria-disabled="true">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M15 14.3L10.7 10a5.5 5.5 0 10-.7.7l4.3 4.3zM2 6.5a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0z"/></svg>
+      </button>
+      <button class="cds--header__action app-notif-btn" type="button" id="notif-btn" aria-label="Notifiche" aria-expanded="false" aria-controls="notif-panel">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.6 10.3L12.5 9.2V6.5a4.5 4.5 0 00-4-4.5V1h-1v1a4.5 4.5 0 00-4 4.5v2.7l-1.1 1.1a.5.5 0 00-.1.3V12a.5.5 0 00.5.5H6a2 2 0 004 0h3.3a.5.5 0 00.5-.5v-1.4a.5.5 0 00-.2-.3zM8 13.5a1 1 0 01-1-1h2a1 1 0 01-1 1zm4.8-2H3.2v-.7l1.1-1.1a.5.5 0 00.2-.4V6.5a3.5 3.5 0 017 0v2.8a.5.5 0 00.1.4l1.1 1.1z"/></svg>
+        <span class="app-notif-badge" id="notif-badge" aria-hidden="true"></span>
+      </button>
+      <button class="cds--header__action app-disabled-action" type="button" aria-label="Aiuto (non incluso nel prototipo)" aria-disabled="true">
+        <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 13A6 6 0 1114 8a6 6 0 01-6 6zm-.6-3.5h1.2v1.2H7.4zM8 4a2.3 2.3 0 00-2.3 2.3h1.2A1.1 1.1 0 118 7.4a.6.6 0 00-.6.6v1.4h1.2v-.9A2.3 2.3 0 008 4z"/></svg>
+      </button>
+      <div class="app-user" aria-label="Utente collegato">
+        <span class="app-user__avatar" aria-hidden="true">GR</span>
+        <span>Giulia R. · Operatrice</span>
+      </div>
+    </div>
+  </header>
+
+  <aside class="cds--header-panel app-notif-panel" id="notif-panel" aria-label="Notifiche" hidden>
+    <div class="app-notif-head">
+      <h2 class="app-notif-title">Notifiche</h2>
+      <button class="cds--btn cds--btn--ghost cds--btn--sm" type="button" id="notif-read">Segna tutte come lette</button>
+    </div>
+    <ul class="app-notif-list" id="notif-list"></ul>
+  </aside>
+
+  <nav class="cds--side-nav cds--side-nav__navigation cds--side-nav--expanded app-side-nav" aria-label="Menu principale">
+    <ul class="cds--side-nav__items">
+      <li class="app-nav-section">Lavoro</li>
+      <li class="cds--side-nav__item">
+        <a class="cds--side-nav__link cds--side-nav__link--current" aria-current="page" href="#" data-nav="lista">
+          <span class="cds--side-nav__link-text">Le mie richieste</span>
+          <span class="app-count" id="nav-count"></span>
+        </a>
+      </li>
+      <li class="cds--side-nav__item"><span class="cds--side-nav__link app-disabled" aria-disabled="true" title="Non incluso nel prototipo"><span class="cds--side-nav__link-text">Coda del team</span></span></li>
+      <li class="cds--side-nav__item"><span class="cds--side-nav__link app-disabled" aria-disabled="true" title="Non incluso nel prototipo"><span class="cds--side-nav__link-text">Completate oggi</span></span></li>
+      <li class="cds--side-nav__divider" role="separator"><hr></li>
+      <li class="app-nav-section">Agente di assistenza</li>
+      <li class="cds--side-nav__item"><span class="cds--side-nav__link app-disabled" aria-disabled="true" title="Non incluso nel prototipo"><span class="cds--side-nav__link-text">Fonti dell'agente</span></span></li>
+      <li class="cds--side-nav__item"><span class="cds--side-nav__link app-disabled" aria-disabled="true" title="Non incluso nel prototipo"><span class="cds--side-nav__link-text">Regole apprese</span><span class="app-count" id="nav-regole"></span></span></li>
+      <li class="cds--side-nav__item"><span class="cds--side-nav__link app-disabled" aria-disabled="true" title="Non incluso nel prototipo"><span class="cds--side-nav__link-text">Segnalazioni</span><span class="app-count" id="nav-segnalazioni"></span></span></li>
+      <li class="cds--side-nav__item"><span class="cds--side-nav__link app-disabled" aria-disabled="true" title="Non incluso nel prototipo"><span class="cds--side-nav__link-text">Prestazioni dell'agente</span></span></li>
+    </ul>
+    <div class="app-side-footer">
+      <p class="app-side-conn"><span class="app-dot-ok" aria-hidden="true"></span>Collegata a: casella assistenza, CRM clienti</p>
+      <p class="app-side-note">Prototipo · dati di esempio. Le voci in grigio non sono incluse.</p>
+    </div>
+  </nav>
+
+  <main id="main" class="app-main" tabindex="-1"></main>
+
+  <div class="app-toasts" aria-live="polite"></div>
+
+  <!-- Finestra: ricordare la correzione -->
+  <div class="cds--modal" id="m-ricorda" role="presentation">
+    <div class="cds--modal-container cds--modal-container--sm" role="dialog" aria-modal="true" aria-labelledby="m-ricorda-title">
+      <div class="cds--modal-header">
+        <h2 class="cds--modal-header__heading" id="m-ricorda-title">Vuoi che l'agente ricordi questa correzione?</h2>
+        <div class="cds--modal-close-button">
+          <button class="cds--modal-close" type="button" aria-label="Chiudi" data-choice="">
+            <svg class="cds--modal-close__icon" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 4.7L11.3 4 8 7.3 4.7 4 4 4.7 7.3 8 4 11.3l.7.7L8 8.7l3.3 3.3.7-.7L8.7 8z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cds--modal-content">
+        <p>Hai modificato la bozza dell'agente. Se scegli di ricordarla, la correzione diventa una regola visibile all'amministratore, che può modificarla o cancellarla.</p>
+      </div>
+      <div class="cds--modal-footer cds--btn-set">
+        <button class="cds--btn cds--btn--secondary" type="button" data-choice="once">Solo questa volta</button>
+        <button class="cds--btn cds--btn--primary" type="button" data-choice="remember">Sì, ricorda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Finestra: segnalare un errore dell'agente -->
+  <div class="cds--modal" id="m-segnala" role="presentation">
+    <div class="cds--modal-container cds--modal-container--sm" role="dialog" aria-modal="true" aria-labelledby="m-segnala-title">
+      <div class="cds--modal-header">
+        <h2 class="cds--modal-header__heading" id="m-segnala-title">Segnala un errore dell'agente</h2>
+        <div class="cds--modal-close-button">
+          <button class="cds--modal-close" type="button" aria-label="Chiudi" data-choice="">
+            <svg class="cds--modal-close__icon" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 4.7L11.3 4 8 7.3 4.7 4 4 4.7 7.3 8 4 11.3l.7.7L8 8.7l3.3 3.3.7-.7L8.7 8z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="cds--modal-content">
+        <p class="app-modal-intro">La segnalazione arriva all'amministratore, che può correggere l'agente.</p>
+        <fieldset class="cds--fieldset">
+          <legend class="cds--label">Che tipo di errore?</legend>
+          <div class="cds--radio-button-group cds--radio-button-group--vertical">
+            <div class="cds--radio-button-wrapper"><input class="cds--radio-button" type="radio" name="motivo" id="mot-1" value="Categoria sbagliata" checked><label class="cds--radio-button__label" for="mot-1"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">Categoria sbagliata</span></label></div>
+            <div class="cds--radio-button-wrapper"><input class="cds--radio-button" type="radio" name="motivo" id="mot-2" value="Risposta errata"><label class="cds--radio-button__label" for="mot-2"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">Risposta errata</span></label></div>
+            <div class="cds--radio-button-wrapper"><input class="cds--radio-button" type="radio" name="motivo" id="mot-3" value="Tono non adatto"><label class="cds--radio-button__label" for="mot-3"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">Tono non adatto</span></label></div>
+            <div class="cds--radio-button-wrapper"><input class="cds--radio-button" type="radio" name="motivo" id="mot-4" value="Altro"><label class="cds--radio-button__label" for="mot-4"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">Altro</span></label></div>
+          </div>
+        </fieldset>
+        <div class="cds--form-item">
+          <label class="cds--label" for="segnala-nota">Nota (facoltativa)</label>
+          <div class="cds--text-area__wrapper"><textarea class="cds--text-area" id="segnala-nota" rows="3"></textarea></div>
+        </div>
+      </div>
+      <div class="cds--modal-footer cds--btn-set">
+        <button class="cds--btn cds--btn--secondary" type="button" data-choice="">Annulla</button>
+        <button class="cds--btn cds--btn--primary" type="button" data-choice="send">Invia segnalazione</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+/* =========================================================
+   Stili del prototipo, sopra Carbon Design System.
+   Carbon fornisce componenti e token (tema g10): qui ci sono
+   solo il layout delle schermate e l'unica estensione al
+   design system, il tag "Da verificare".
+   ========================================================= */
+
+body { font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+/* ---------- Shell ---------- */
+.app-user { display: flex; align-items: center; gap: 0.5rem; padding: 0 1rem; color: var(--cds-text-secondary); font-size: 0.875rem; }
+.app-user__avatar {
+  inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; display: inline-grid; place-items: center;
+  background: #393939; color: #f4f4f4; font-size: 0.75rem; font-weight: 600;
+}
+.app-side-nav .cds--side-nav__link { justify-content: space-between; }
+.app-count { font-size: 0.75rem; color: var(--cds-text-secondary); }
+.app-disabled { color: var(--cds-text-disabled) !important; cursor: not-allowed; }
+.app-disabled .cds--side-nav__link-text { color: var(--cds-text-disabled); }
+.app-side-note { margin: 0.5rem 1rem 0; font-size: 0.75rem; color: var(--cds-text-secondary); }
+.app-nav-section { padding: 1rem 1rem 0.25rem; font-size: 0.75rem; color: var(--cds-text-secondary); list-style: none; }
+.app-side-nav .cds--side-nav__divider { list-style: none; }
+.app-side-footer { margin-block-start: auto; padding-block-end: 1rem; }
+.app-side-conn { display: flex; align-items: center; gap: 0.5rem; margin: 0 1rem; font-size: 0.75rem; color: var(--cds-text-secondary); }
+.app-dot-ok { inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: var(--cds-support-success); flex: none; }
+
+/* ---------- Intestazione: azioni e notifiche ---------- */
+.cds--header__global { align-items: center; }
+.cds--header__action { display: inline-grid; place-items: center; }
+.cds--header__action svg { fill: var(--cds-icon-primary); }
+.app-disabled-action svg { fill: var(--cds-icon-disabled, #c6c6c6); }
+.app-disabled-action { cursor: not-allowed; }
+.app-notif-btn { position: relative; }
+.app-notif-badge {
+  position: absolute; inset-block-start: 0.625rem; inset-inline-end: 0.625rem; min-inline-size: 1rem; block-size: 1rem;
+  padding: 0 0.25rem; border-radius: 0.5rem; background: var(--cds-support-error); color: #fff; font-size: 0.625rem;
+  line-height: 1rem; text-align: center;
+}
+.app-notif-badge:empty { display: none; }
+.app-notif-panel { inline-size: 22rem; border-inline-start: 1px solid var(--cds-border-subtle-01); overflow-y: auto; }
+.app-notif-panel[hidden] { display: none; }
+.app-notif-head { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0.5rem 0.5rem 1rem; }
+.app-notif-title { font-size: 1rem; font-weight: 600; color: var(--cds-text-primary); }
+.app-notif-list { list-style: none; margin: 0; padding: 0; }
+.app-notif-list li { padding: 0.75rem 1rem; border-block-start: 1px solid var(--cds-border-subtle-01); }
+.app-notif-list li.is-unread { background: var(--cds-layer-01); box-shadow: inset 3px 0 0 var(--cds-interactive); }
+.app-notif-item__title { color: var(--cds-text-primary); font-weight: 600; font-size: 0.875rem; }
+.app-notif-item__text { color: var(--cds-text-secondary); font-size: 0.875rem; margin-block-start: 0.125rem; }
+.app-notif-item__time { color: var(--cds-text-secondary); font-size: 0.75rem; margin-block-start: 0.25rem; }
+
+.app-main { margin-block-start: 3rem; margin-inline-start: 16rem; padding: 1.5rem 2rem 3rem; min-inline-size: 0; }
+.app-main:focus { outline: none; }
+.app-title { font-size: 1.75rem; font-weight: 400; line-height: 1.29; margin-block-end: 0.25rem; }
+.app-subtitle { color: var(--cds-text-secondary); margin-block-end: 1.5rem; }
+
+/* ---------- Panoramica: tile cliccabili ---------- */
+.app-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin-block-end: 1.5rem; }
+.app-kpis .cds--tile { min-block-size: 0; text-align: start; inline-size: 100%; }
+.app-kpis .cds--tile[aria-pressed="true"] { outline: 2px solid var(--cds-focus); outline-offset: -2px; }
+.app-kpi__label { display: flex; align-items: center; gap: 0.5rem; color: var(--cds-text-secondary); }
+.app-kpi__value { display: block; font-size: 2rem; line-height: 1.25; margin-block-start: 0.5rem; color: var(--cds-text-primary); }
+.app-kpi__hint { display: block; font-size: 0.75rem; color: var(--cds-text-secondary); margin-block-start: 0.25rem; }
+.app-kpi__label svg { flex: none; }
+
+/* ---------- Tabella ---------- */
+.app-toolbar-content { gap: 0; }
+.app-toolbar-content .cds--search { flex: 1 1 auto; }
+.app-toolbar-content .cds--select { inline-size: 14rem; flex: none; }
+.app-toolbar-content .cds--select-input { block-size: 3rem; }
+.app-filter-tag { margin: 0 0.5rem; align-self: center; }
+.app-batch-hint { font-size: 0.75rem; opacity: 0.85; margin-inline-start: 0.5rem; }
+.app-table-scroll { overflow-x: auto; }
+.cds--data-table tbody tr { cursor: pointer; }
+.app-oggetto { color: var(--cds-text-primary); }
+.app-oggetto-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: start; }
+.app-oggetto-link:hover { text-decoration: underline; }
+.app-oggetto-link:focus-visible { outline: 2px solid var(--cds-focus); outline-offset: 2px; }
+.app-urgente { color: var(--cds-text-error); font-weight: 600; }
+
+.app-empty { padding: 3rem 1rem; text-align: center; background: var(--cds-layer-01); color: var(--cds-text-secondary); }
+.app-empty__title { color: var(--cds-text-primary); font-size: 1rem; font-weight: 600; margin-block-end: 0.25rem; }
+.app-empty .cds--btn { margin-block-start: 1rem; }
+
+/* ---------- Estensione al design system: tag "Da verificare" ----------
+   Carbon non ha un tag giallo. Per lo stato "Da verificare" serviva un
+   colore di attenzione distinto da Pronta (verde) ed Errore (rosso):
+   uso il colore di supporto "warning" di Carbon in versione chiara,
+   con testo scuro per un contrasto di almeno 4.5:1. */
+.cds--tag.app-tag--warning { background-color: #fcf4d6; color: #684e00; }
+.cds--tag.app-tag--warning .cds--tag__custom-icon { fill: #8e6a00; }
+.cds--tag .cds--tag__custom-icon { fill: currentColor; }
+
+/* ---------- Dettaglio: tre colonne ---------- */
+.app-back { margin-block-end: 1rem; padding-inline-start: 0; }
+.app-detail { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 19rem; gap: 1px; align-items: start; }
+.app-panel { background: var(--cds-layer-01); padding: 1rem; }
+.app-panel + .app-panel { margin-block-start: 1px; }
+.app-panel__title { font-size: 0.875rem; font-weight: 600; margin-block-end: 0.75rem; }
+.app-meta { margin: 0; }
+.app-meta dt { font-size: 0.75rem; color: var(--cds-text-secondary); margin-block-start: 0.75rem; }
+.app-meta dt:first-child { margin-block-start: 0; }
+.app-meta dd { margin: 0.125rem 0 0; overflow-wrap: anywhere; }
+.app-block-btn { inline-size: 100%; max-inline-size: none; margin-block-start: 1rem; }
+
+.app-email__head { border-block-end: 1px solid var(--cds-border-subtle-01); padding-block-end: 0.75rem; margin-block-end: 0.75rem; }
+.app-email__subject { font-size: 1.25rem; font-weight: 400; margin-block-end: 0.25rem; }
+.app-email__from { color: var(--cds-text-secondary); font-size: 0.75rem; }
+.app-email__body { white-space: pre-line; }
+
+.app-draft { border-inline-start: 3px solid var(--cds-border-strong-01); }
+.app-draft--pronta { border-inline-start-color: var(--cds-support-success); }
+.app-draft--verificare { border-inline-start-color: var(--cds-support-warning); }
+.app-draft--errore { border-inline-start-color: var(--cds-support-error); }
+.app-draft__head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-block-end: 0.5rem; }
+.app-draft__label { font-weight: 600; }
+.app-draft__reason { color: var(--cds-text-secondary); margin-block-end: 0.75rem; }
+.app-detail .cds--form-item, .app-detail .cds--text-area__wrapper, .cds--modal .cds--form-item, .cds--modal .cds--text-area__wrapper { inline-size: 100%; }
+.app-detail .cds--text-area, .cds--modal .cds--text-area { inline-size: 100%; }
+.app-draft .cds--text-area { min-block-size: 11rem; }
+.app-draft .cds--text-area[readonly] { background: var(--cds-layer-01); border: 1px dashed var(--cds-border-subtle-01); }
+.app-actions { display: flex; gap: 1px; margin-block-start: 1rem; flex-wrap: wrap; justify-content: flex-end; }
+.app-reassign .app-actions { justify-content: stretch; }
+.app-actions .app-spacer { flex: 1; }
+.app-draft .cds--inline-notification { max-inline-size: none; margin-block: 0 0.75rem; }
+
+.app-reassign { margin-block-start: 1rem; border-block-start: 1px solid var(--cds-border-subtle-01); padding-block-start: 1rem; }
+.app-reassign .cds--select { margin-block-end: 0.75rem; }
+.app-reassign .app-actions .cds--btn { flex: 1; padding-inline-end: 1rem; }
+
+.app-list { list-style: none; margin: 0; padding: 0; }
+.app-list li { padding: 0.5rem 0; border-block-end: 1px solid var(--cds-border-subtle-01); }
+.app-list li:last-child { border-block-end: 0; }
+.app-list__title { display: flex; gap: 0.5rem; align-items: flex-start; }
+.app-list__title svg { flex: none; margin-block-start: 0.125rem; fill: var(--cds-icon-secondary); }
+.app-list__meta { display: block; font-size: 0.75rem; color: var(--cds-text-secondary); padding-inline-start: 1.5rem; }
+.app-muted { color: var(--cds-text-secondary); }
+.app-kb-results { margin-block-start: 0.5rem; }
+
+.app-loading { display: flex; align-items: center; gap: 0.75rem; min-block-size: 3rem; }
+
+/* ---------- Finestre e notifiche ---------- */
+.app-modal-intro { margin-block-end: 1rem; }
+.cds--modal .cds--fieldset { margin-block-end: 1rem; }
+.app-toasts { position: fixed; inset-block-end: 1.5rem; inset-inline-end: 1.5rem; display: grid; gap: 0.5rem; z-index: 9500; }
+
+/* ---------- Schermi stretti ---------- */
+@media (max-width: 1100px) {
+  .app-detail { grid-template-columns: minmax(0, 1fr); }
+  .app-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .app-side-nav { display: none; }
+  .app-main { margin-inline-start: 0; padding: 1rem; }
+  .app-user span:last-child { display: none; }
+  .app-toolbar-content .cds--select { inline-size: 10rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Lavoro in sequenza (ispirato al Play mode) ---------- */
+.app-play { margin-inline-start: auto; }
+.app-detail-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-block-end: 1rem; }
+.app-detail-top .app-back { margin-block-end: 0; }
+.app-sequence { display: flex; align-items: center; gap: 0.75rem; background: var(--cds-layer-01); padding-inline-start: 1rem; border-inline-start: 3px solid var(--cds-interactive); }
+
+/* ---------- Bozza: evidenze e dubbi ---------- */
+.app-draft-text {
+  white-space: pre-line; background: var(--cds-layer-01); border: 1px dashed var(--cds-border-subtle-01);
+  padding: 0.75rem 1rem; line-height: 1.6;
+}
+.app-draft-text:focus-visible { outline: 2px solid var(--cds-focus); outline-offset: -2px; }
+.app-cite {
+  display: inline-grid; place-items: center; min-inline-size: 1.125rem; block-size: 1.125rem; padding: 0 0.25rem;
+  margin-inline-start: 0.25rem; vertical-align: super; font-size: 0.6875rem; line-height: 1;
+  background: var(--cds-layer-accent-01, #e0e0e0); color: var(--cds-link-primary); text-decoration: none; border-radius: 2px;
+}
+.app-cite:hover { background: var(--cds-highlight); }
+.app-cite:focus-visible { outline: 2px solid var(--cds-focus); }
+.app-dubbio {
+  background: #fcf4d6; color: inherit; text-decoration: underline wavy #b28600; text-decoration-thickness: 1px;
+  text-underline-offset: 3px; padding: 0 0.125rem;
+}
+.app-dubbio:focus-visible { outline: 2px solid var(--cds-focus); }
+.app-dubbio-nota {
+  display: flex; gap: 0.5rem; align-items: flex-start; margin: 0 0 0.5rem; padding: 0.5rem 0.75rem;
+  font-size: 0.75rem; line-height: 1.4; color: #684e00; background: #fcf4d6; border-inline-start: 3px solid #f1c21b;
+  white-space: normal;
+}
+.app-dubbio-nota svg { flex: none; fill: #8e6a00; margin-block-start: 0.0625rem; }
+.app-legend { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--cds-text-secondary); margin-block-end: 0.5rem; }
+.app-legend__swatch { inline-size: 1.5rem; block-size: 0.75rem; background: #fcf4d6; border-block-end: 2px solid #b28600; }
+.app-cite-num {
+  flex: none; display: inline-grid; place-items: center; inline-size: 1.125rem; block-size: 1.125rem;
+  font-size: 0.6875rem; background: var(--cds-layer-accent-01, #e0e0e0); color: var(--cds-text-primary); border-radius: 2px; margin-block-start: 0.125rem;
+}
+.app-list--numbered li { transition: background-color 240ms; }
+.app-list--numbered li.is-highlighted { background: var(--cds-highlight); }
