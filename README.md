@@ -2,7 +2,7 @@
 
 Una piattaforma in cui gli operatori dell'assistenza clienti controllano, correggono e approvano le risposte preparate da un agente AI, prima che arrivino ai clienti.
 
-**[Apri il prototipo](https://NOME-UTENTE.github.io/supervisione-agente-ai/)**
+**[Apri il prototipo](https://effyb8.github.io/supervisione-agente-ai/)** · **[Leggi il caso studio completo (PDF)](docs/caso-studio.pdf)**
 
 Progetto personale di esplorazione. L'azienda (Energia Demo) e i dati sono inventati, e l'AI è simulata.
 
@@ -60,7 +60,7 @@ Per i bottoni ho seguito la regola di Carbon sull'ordine (secondario, poi primar
 
 ## Come ho lavorato
 
-- Ho studiato strumenti simili (Zendesk, Intercom) e i modi in cui mostrano le bozze dell'AI agli operatori.
+- Ho guardato le demo di Zendesk per capire come mostra le bozze dell'AI agli operatori.
 - Ho definito ruoli, flusso, stati e casi limite, e preso le decisioni di design.
 - Ho generato il codice con Claude a partire da quelle decisioni, poi l'ho rivisto e verificato schermata per schermata.
 
@@ -71,7 +71,7 @@ index.html          struttura della pagina
 styles.css          layout ed estensioni a Carbon
 script.js           dati di esempio e comportamento
 vendor/carbon.css   Carbon Design System (@carbon/styles, licenza Apache 2.0)
-docs/               immagini per questo README
+docs/               caso studio in PDF e immagini per questo README
 ```
 
 ## Prossimi passi
